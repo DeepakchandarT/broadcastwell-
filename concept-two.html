@@ -238,7 +238,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>.js .hero>h1{visibility:hidden}.js .hero>h1.ready{visibility:visible}</style>
-</head>
+<style id="hero-swipe-style">.hero .pills a.pill.alt.hero-swipe{--swipe-x:0px;position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;width:min(100%,390px);padding:8px 20px 8px 68px;touch-action:pan-y;user-select:none;overflow:hidden}.hero-swipe .ic{position:absolute;left:8px;top:50%;width:46px!important;height:46px!important;transform:translate(var(--swipe-x),-50%);z-index:2;background:var(--accent);border-radius:50%;display:grid;place-items:center;transition:transform .25s ease}.hero-swipe.dragging .ic{transition:none}.hero-swipe .swipe-label{display:block;line-height:1.25;text-align:center;pointer-events:none}.hero-swipe:active .ic{filter:brightness(1.12)}@media(max-width:520px){.hero .pills a.pill.alt.hero-swipe{width:100%;max-width:400px;min-height:60px;padding-left:66px;font-size:15px}}@media(prefers-reduced-motion:reduce){.hero-swipe .ic{transition:none}}</style></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <header>
@@ -416,5 +416,5 @@ setInterval(function(){if(paused||!vis||document.hidden)return;go((idx()+1)%card
 addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.card,.plan,.st,.sto');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 })();
 </script>
-</body>
+<script id="hero-swipe-script">(function(){var a=document.querySelector('.hero .pills a.pill.alt');if(!a||!window.PointerEvent)return;var icon=a.querySelector('.ic');var label=document.createElement('span');label.className='swipe-label';Array.from(a.childNodes).filter(function(n){return n.nodeType===3&&n.textContent.trim()}).forEach(function(n){label.appendChild(n)});a.appendChild(label);a.classList.add('hero-swipe');a.setAttribute('aria-label',label.textContent.trim()+' — swipe right or tap');var active=false,start=0,x=0,moved=false,suppress=false;function max(){return Math.max(1,a.clientWidth-icon.offsetWidth-16)}function reset(){active=false;a.classList.remove('dragging');a.style.setProperty('--swipe-x','0px');x=0}a.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;active=true;moved=false;start=e.clientX;a.classList.add('dragging');a.setPointerCapture(e.pointerId)});a.addEventListener('pointermove',function(e){if(!active)return;var d=e.clientX-start;if(Math.abs(d)>8)moved=true;x=Math.max(0,Math.min(max(),d));a.style.setProperty('--swipe-x',x+'px')});a.addEventListener('pointerup',function(){if(!active)return;var go=moved&&x>max()*.72;reset();if(go){suppress=true;window.location.assign(a.href)}else if(moved)suppress=true});a.addEventListener('pointercancel',function(){reset();suppress=true});a.addEventListener('click',function(e){if(suppress){e.preventDefault();suppress=false}})})();</script></body>
 </html>

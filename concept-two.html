@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Broadcastwell | Does AI name your software?</title>
+<title>Broadcastwell | Free check: choose three buyer questions</title>
+<meta name="description" content="Choose three buyer questions about your business for free, or explore a fictional sample reading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -139,7 +140,7 @@ aside p i{width:10px;height:10px;border-radius:50%}
 .hero h1 b{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{filter:drop-shadow(0 0 4px rgba(150,130,255,.2))}to{filter:drop-shadow(0 0 18px rgba(255,160,120,.55))}}
 .pill .ic svg{transition:transform .3s}.pill:hover .ic svg{transform:translateX(3px)}
 .rail{cursor:grab}.rail.drag{cursor:grabbing;user-select:none}
-.js .card{will-change:transform,opacity}.js .card .shot{transform:scale(1.12)}.card{transform-origin:center}
+.js .card{will-change:transform,opacity}.js .card .shot{transform:scale(1.05)}.card{transform-origin:center}
 .hint{display:flex;justify-content:center;gap:12px;color:var(--mute);font-size:15px;margin-top:22px;transition:opacity .5s;animation:nud 1.8s ease-in-out infinite}
 .hint.off{opacity:0}@keyframes nud{50%{transform:translateX(10px)}}
 .dots i{cursor:pointer}.dots i.on{transform:scale(1.35)}
@@ -203,86 +204,82 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
 .end .wrap{background:radial-gradient(ellipse at 50% 0%,#263c5966,transparent 75%),#111720;border:1px solid var(--line)}.end .two span{color:var(--accent)}
 .chip,.rm{background:#171e27;color:var(--ink)}.rm.live{background:#23354d;border-color:#56739c}.track::after{background:var(--accent);box-shadow:none}.toast{background:#171e27;color:var(--mute)}.toast span:last-child{background:#263b59}.tag{background:#dce6f5;color:#172131}
 
-/* Local audit-preview correction: retain the existing palette and page layout. */
-.mock .mbody{grid-template-columns:170px minmax(0,1fr) 230px}
-.mock .bars,.mock .chatp{min-width:0}
-.mock .br{grid-template-columns:128px minmax(0,1fr) 30px}
-.mock .chatp{position:relative}
-.mock .bub{transition:opacity 200ms cubic-bezier(.23,1,.32,1),transform 200ms cubic-bezier(.23,1,.32,1)}
-.mock .bub.pending{visibility:hidden;opacity:0;transform:translateY(8px)}
-.mock .typing{position:absolute;left:18px;bottom:18px}
-.mock .fl.a{left:20px;top:-22px}
-.mock .fl.b{right:20px;top:-22px;animation-delay:-2s}
-.mock .fl.c{right:20px;bottom:-22px}
-.mock .mbar{padding-top:28px}
-.mock .fl{animation-name:audit-float}
-@keyframes audit-float{to{transform:translateY(-4px)}}
-@media(max-width:860px){
- .mock .mbody{grid-template-columns:minmax(0,1fr)}
- .mock .mbar{padding:14px 18px}
- .mock .mbar i{flex-shrink:0}
- .mock .mbar span{min-width:0;margin-left:6px}
- .mock .chatp{min-height:230px}
- .mock .bars{min-height:290px}
- .mock .mock-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;border-top:1px solid var(--line)}
- .mock .fl{position:static;white-space:normal;text-align:center;font-size:13px;padding:8px 12px;animation:none;box-shadow:none}
-}
-@media(max-width:380px){
- .mock .bars{padding:18px 14px}
- .mock .br{grid-template-columns:112px minmax(0,1fr) 22px;gap:8px;font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){.mock .bub.pending{visibility:visible;opacity:1;transform:none}}
 
-/* Card previews: staggered content reveal on every slide, including revisits. */
-@media(prefers-reduced-motion:no-preference){.card .ui>*{opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease}.card.in .ui>*{opacity:1;transform:none;filter:none}.card.in .ui>*:nth-child(2){transition-delay:.12s}.card.in .ui>*:nth-child(3){transition-delay:.24s}.card.in .ui>*:nth-child(4){transition-delay:.36s}.card .cap{opacity:.65;transition:opacity .5s}.card.in .cap{opacity:1}}
+/* ---- Hero dashboard mock: scoped fixes (layout + floating chips) ---- */
+.mock aside p{font-size:inherit;max-width:none;margin:0}
+.mbody aside{border-bottom-left-radius:27px}.chatp{border-bottom-right-radius:27px}
+.fl.a{top:-34px}.fl.b{top:-34px}.fl.c{bottom:-40px}
+@media(max-width:860px){.hero{padding-left:24px;padding-right:24px}}
+@media(max-width:520px){
+.fl{font-size:13px;padding:8px 14px}
+.fl.a{top:auto;bottom:-34px;left:-6px}
+.fl.b{top:-30px;right:-6px}
+.fl.c{bottom:-34px;right:12px}
+}
+
+/* ---- Closing CTA: swipe-to-start button + mobile layout ---- */
+.end .pill.alt.swipe{--x:0px;--p:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:min(100%,480px);height:68px;margin:0 auto;padding:0 28px 0 76px;gap:0;border-radius:999px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;text-align:center;line-height:1.2;font-size:clamp(15px,4.4vw,20px)}
+.swipe .fill{opacity:calc(var(--p)*30);-webkit-user-drag:none;position:absolute;left:0;top:0;bottom:0;width:calc(var(--x) + 60px);background:linear-gradient(90deg,#9db9ea,#c3d6f7);border-radius:999px;transition:width .4s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.swipe .ic{-webkit-user-drag:none;position:absolute;left:8px;top:8px;width:52px;height:52px;margin:0;flex:none;z-index:2;cursor:grab;transform:translateX(var(--x));transition:transform .4s cubic-bezier(.2,.9,.2,1),background .3s;box-shadow:0 6px 18px #0006}
+.swipe.dragging .ic,.swipe.dragging .fill{transition:none}.swipe.dragging .ic{cursor:grabbing}
+.swipe .lbl{position:relative;z-index:1;opacity:calc(1 - var(--p)*1.3);transition:opacity .2s;text-wrap:balance;background:linear-gradient(100deg,#111923 40%,#5f7fb3 50%,#111923 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 2.8s linear infinite}
+@keyframes shm{to{background-position:-100% 0}}
+.swipe:not(.dragging):not(.done) .ic svg{animation:kn 2s ease-in-out infinite}
+@keyframes kn{0%,55%,100%{transform:translateX(0)}28%{transform:translateX(7px)}}
+.swipe.done .ic{background:#3f6fb5}.swipe.done .lbl{padding-right:48px;opacity:1;animation:none;background:none;color:#111923}
+.swipe.done .fill{width:100%;opacity:1}
+@media(max-width:520px){
+.end{padding-left:14px;padding-right:14px}
+.end .wrap{padding:76px 20px;border-radius:32px}
+.end p{font-size:19px;margin:20px 0 34px}
+}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>.js .hero>h1{visibility:hidden}.js .hero>h1.ready{visibility:visible}</style>
-<style id="hero-swipe-style">.hero .pills a.pill.alt.hero-swipe{--swipe-x:0px;position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;width:min(100%,390px);padding:8px 20px 8px 68px;touch-action:pan-y;user-select:none;overflow:hidden}.hero-swipe .ic{position:absolute;left:8px;top:50%;width:46px!important;height:46px!important;transform:translate(var(--swipe-x),-50%);z-index:2;background:var(--accent);border-radius:50%;display:grid;place-items:center;transition:transform .25s ease}.hero-swipe.dragging .ic{transition:none}.hero-swipe .swipe-label{display:block;line-height:1.25;text-align:center;pointer-events:none}.hero-swipe:active .ic{filter:brightness(1.12)}@media(max-width:520px){.hero .pills a.pill.alt.hero-swipe{width:100%;max-width:400px;min-height:60px;padding-left:66px;font-size:15px}}@media(prefers-reduced-motion:reduce){.hero-swipe .ic{transition:none}}</style></head>
+<style>@media(prefers-reduced-motion:no-preference){.card .ui>*{opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease}.card.in .ui>*{opacity:1;transform:none;filter:none}.card.in .ui>*:nth-child(2){transition-delay:.12s}.card.in .ui>*:nth-child(3){transition-delay:.24s}.card.in .ui>*:nth-child(4){transition-delay:.36s}.card .cap{opacity:.65;transition:opacity .5s}.card.in .cap{opacity:1}}</style><style id="hero-swipe-style">.hero .pills a.pill.alt.hero-swipe{--swipe-x:0px;position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;width:min(100%,390px);padding:8px 20px 8px 68px;touch-action:pan-y;user-select:none;overflow:hidden}.hero-swipe .ic{position:absolute;left:8px;top:50%;width:46px!important;height:46px!important;transform:translate(var(--swipe-x),-50%);z-index:2;background:var(--accent);border-radius:50%;display:grid;place-items:center;transition:transform .25s ease}.hero-swipe.dragging .ic{transition:none}.hero-swipe .swipe-label{display:block;line-height:1.25;text-align:center;pointer-events:none}.hero-swipe:active .ic{filter:brightness(1.12)}@media(max-width:520px){.hero .pills a.pill.alt.hero-swipe{width:100%;max-width:400px;min-height:60px;padding-left:66px;font-size:15px}}@media(prefers-reduced-motion:reduce){.hero-swipe .ic{transition:none}}</style></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <header>
   <div class="nav">
     <a class="logo" href="#top">Broadcastwell</a>
-    <nav class="links" aria-label="Main"><a href="#features">What you get</a><a href="#timeline">Day 0 to 90</a><a href="#pricing">Pricing</a><a href="#research">Research</a><a href="#faq">FAQ</a></nav>
+    <nav class="links" aria-label="Main"><a href="#features">The check</a><a href="#timeline">How it works</a><a href="#pricing">Pricing</a><a href="#research">Research</a><a href="#faq">FAQ</a></nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    <div class="menu" id="menu"><a href="#features">What you get</a><a href="#timeline">Day 0 to 90</a><a href="#pricing">Pricing</a><a href="#research">Research</a><a href="#faq">FAQ</a></div>
+    <div class="menu" id="menu"><a href="#features">The check</a><a href="#timeline">How it works</a><a href="#pricing">Pricing</a><a href="#research">Research</a><a href="#faq">FAQ</a></div>
   </div>
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap hero" id="top">
-    <h1>Does <b>AI</b> name your software when buyers ask?</h1>
-    <p>We ask the questions your buyers ask, show who the AI names instead, and give you three prioritized fixes.</p>
+    <h1>What do <b>buyers</b> ask before they choose your business?</h1>
+    <p>Choose three questions about your business. Our sample shows how to read an answer, find the companies it names and follow its sources.</p>
     <div class="eng" aria-label="Measured on ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode">Measured on <span class="tw" id="tw">ChatGPT</span></div>
     <div class="pills">
-      <a class="pill alt" href="https://broadcastwell.com/buy/audit"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 11h14M12 5l6 6-6 6"/></svg></span>Start with the $490 Category Audit</a>
-      <a class="pill" href="https://audit.broadcastwell.com/">Free 10-question check</a>
+      <a class="pill alt" href="https://app.broadcastwell.com/start"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 11h14M12 5l6 6-6 6"/></svg></span>Start a free check</a>
+      <a class="pill" href="https://app.broadcastwell.com/sample">Explore a sample reading</a>
     </div>
-    <div class="stats"><div><b data-n="150">150</b><span>planned answers</span></div><div><b data-n="5">5</b><span>AI engines</span></div><div><b data-n="48" data-s="h">48h</b><span>to findings</span></div></div>
-    <p class="fine">Refundable in full within 30 days of delivery.</p>
-    <div class="mock" role="img" aria-label="Broadcastwell's own Category Audit of 14 October 2026: Broadcastwell named in 0 of 105 valid answers; Omniscient Digital 31, WebFX 29, First Page Sage 15, Optimist 9, Go Fish Digital 7">
-      <div class="mbar"><i></i><i></i><i></i><span>Our own Category Audit · 14 October 2026</span></div>
+    <div class="stats"><div><b data-n="150">150</b><span>valid answers per reading</span></div><div><b data-n="5">5</b><span>AI engines</span></div><div><b data-n="3">3</b><span>buyer questions, free</span></div></div>
+    <p class="fine">The sample follows a fictional company, Kalvenor Systems.</p>
+    <div class="mock" role="img" aria-label="Absence Index release 2026-09, construction project management software, answers captured 22 September 2026. Procore was named in 109 of 150 valid answers to 10 buyer questions; 41 answers did not name it.">
+      <div class="mbar"><i></i><i></i><i></i><span>Absence Index release 2026-09 · answers captured 22 September 2026</span></div>
       <div class="mbody">
-        <aside><b style="padding:4px 10px 10px;font-weight:500">Engines</b><p><i style="background:#10a37f"></i>ChatGPT</p><p><i style="background:#ff9a6a"></i>Claude</p><p><i style="background:#4a7bff"></i>Perplexity</p><p><i style="background:#7b6cff"></i>AI Overviews</p><p><i style="background:#4ac79a"></i>AI Mode</p><small>Base</small><p>105 valid answers</p></aside>
-        <div class="bars"><div class="br"><b>Omniscient Digital</b><i style="width:100%"></i><span>31</span></div><div class="br"><b>WebFX</b><i style="width:93%"></i><span>29</span></div><div class="br"><b>First Page Sage</b><i style="width:48%"></i><span>15</span></div><div class="br"><b>Optimist</b><i style="width:29%"></i><span>9</span></div><div class="br"><b>Go Fish Digital</b><i style="width:22%"></i><span>7</span></div><div class="br z"><b>Broadcastwell</b><i></i><span>0</span></div></div>
-        <div class="chatp"><div class="bub me" id="t1">Which agencies should we shortlist?</div><div class="typing hid" id="tp"><i></i><i></i><i></i></div><div class="bub" id="t2">Sources include third-party agency lists.</div><div class="bub ai" id="t3">First priority: publish a page explaining how to compare agencies before signing a contract.</div></div>
+        <aside><b style="padding:4px 10px 10px;font-weight:500">Engines</b><p><i style="background:#10a37f"></i>ChatGPT</p><p><i style="background:#ff9a6a"></i>Claude</p><p><i style="background:#4a7bff"></i>Perplexity</p><p><i style="background:#7b6cff"></i>AI Overviews</p><p><i style="background:#4ac79a"></i>AI Mode</p><small>Base</small><p>150 valid answers</p></aside>
+        <div class="bars"><div class="br"><b>Valid answers</b><i style="width:100%"></i><span>150</span></div><div class="br"><b>Procore named</b><i style="width:72.7%"></i><span>109</span></div><div class="br"><b>Not named</b><i style="width:27.3%"></i><span>41</span></div></div>
+        <div class="chatp"><div class="bub me" id="t1">Which construction project management software should we shortlist?</div><div class="typing hid" id="tp"><i></i><i></i><i></i></div><div class="bub" id="t2">One answer can name several companies and cite sources.</div><div class="bub ai" id="t3">Open the sample to follow a question to the answer, the companies it names and its sources.</div></div>
       </div>
-      <div class="mock-badges">
-      <span class="fl a"><b>0 of 105</b> answers named us</span>
-      <span class="fl b">150 planned answers</span>
-      <span class="fl c">Findings in <b>48 hours</b></span>
-      </div>
+      <span class="fl a"><b>109 of 150</b> named Procore</span>
+      <span class="fl b">10 buyer questions</span>
+      <span class="fl c"><b>5 engines</b>, 3 runs</span>
     </div>
+    <p class="fine" style="margin-top:60px">Construction project management software, 3 scheduled runs on each engine. Source: <a href="https://index.broadcastwell.com/vendors/procore/construction-project-management/releases/2026-09.1/" style="text-decoration:underline;text-underline-offset:4px;color:var(--ink)">the published Procore record</a>.</p>
   </div>
 </header>
 <main>
 <section id="features" style="padding-top:60px"><div class="wrap">
-  <h2 class="big"><span>What $490 buys.</span>One category, ten buyer questions.</h2>
-  <p class="sub">150 planned answers. Every number traces to an answer you can read.</p></div>
-  <div class="rail" id="rail" tabindex="0" aria-label="What you get, swipe for more" style="margin-top:50px">
-    <article class="card"><div class="shot"><div class="ui mini"><div class="br"><b>Omniscient</b><i style="width:100%"></i><span>31</span></div><div class="br"><b>WebFX</b><i style="width:93%"></i><span>29</span></div><div class="br"><b>First Page Sage</b><i style="width:48%"></i><span>15</span></div></div></div><div class="cap"><h3>Who is named instead of you</h3><p>Every vendor the engines name in the answers that leave you out, with its count.</p></div></article>
-    <article class="card"><div class="shot"><div class="ui"><div class="tk d">AI search crawler<em>Allowed</em></div><div class="tk">AI search crawler<em>Blocked</em></div><div class="tk d">robots.txt found<em>Yes</em></div></div></div><div class="cap"><h3>Crawler access</h3><p>Whether your robots.txt lets AI search crawlers read your site. Access is not indexing.</p></div></article>
-    <article class="card"><div class="shot"><div class="ui"><div class="tk d">Fix 1<em>Owner</em></div><div class="tk">Fix 2<em>Owner</em></div><div class="tk">Fix 3<em>Owner</em></div></div></div><div class="cap"><h3>Three prioritized fixes</h3><p>Each fix names an owner on your team and a done check anyone can run.</p></div></article>
-    <article class="card"><div class="shot"><div class="ui"><div class="blk">ChatGPT · run 1 · cited URLs</div><div class="blk o">Perplexity · run 2 · cited URLs</div><div class="blk g">Claude · run 3 · cited URLs</div></div></div><div class="cap"><h3>Receipts and a CMO summary</h3><p>Every valid answer in full, with engine, run, time and cited URLs, plus a one-page summary.</p></div></article>
+  <h2 class="big"><span>The free check.</span>Three questions about your business.</h2>
+  <p class="sub">Enter your website and what customers buy from you. Then review and edit your three questions.</p></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="What the free check includes, swipe for more" style="margin-top:50px">
+    <article class="card"><div class="shot"><div class="ui"><div class="tk d">Your website<em>Enter</em></div><div class="tk d">What customers buy<em>Enter</em></div><div class="tk">Three buyer questions<em>Review and edit</em></div></div></div><div class="cap"><h3>Start with your website</h3><p>Enter your website and what customers buy from you. Then review and edit your three questions.</p></div></article>
+    <article class="card"><div class="shot"><div class="ui mini"><div class="br"><b>Valid answers</b><i style="width:100%"></i><span>150</span></div><div class="br"><b>Procore named</b><i style="width:72.7%"></i><span>109</span></div><div class="br"><b>Not named</b><i style="width:27.3%"></i><span>41</span></div></div></div><div class="cap"><h3>See the answer behind the count</h3><p>Procore is named in 109 of 150 valid answers to 10 buyer questions. 3 of the 10 questions name it themselves.</p></div></article>
+    <article class="card"><div class="shot"><div class="ui"><div class="blk">Buyer question</div><div class="blk o">Recorded answer · companies named</div><div class="blk g">Sources it cites</div></div></div><div class="cap"><h3>Read a sample reading</h3><p>The sample follows a fictional company, Kalvenor Systems. Open a question to read the recorded answer and see its sources.</p></div></article>
+    <article class="card"><div class="shot"><div class="ui"><div class="tk d">Billed monthly<em>$49</em></div><div class="tk d">One full reading<em>Every month</em></div><div class="tk">Proposed changes<em>Your account</em></div></div></div><div class="cap"><h3>Broadcastwell Fix</h3><p>$49 a month. One full reading a month on ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode.</p></div></article>
   </div>
   <div class="ctl"><button class="ar" id="prev" aria-label="Previous card">←</button><div class="prog"><i id="pb"></i></div><span id="cnt">01 / 04</span><button class="ar" id="next" aria-label="Next card">→</button></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
@@ -290,51 +287,53 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
 </section>
 
 <section id="timeline"><div class="wrap">
-  <h2 class="big"><span>Day 0 to Day 90.</span>Measure, fix, re-measure.</h2>
+  <h2 class="big"><span>How it works.</span>Start, read, measure, review.</h2>
   <div class="steps five">
-    <div class="st"><small>Day 0</small><h3>Know your starting point</h3><p>We measure the buyer questions that matter, with a receipt behind every count.</p><div class="pr">$490 once. The $490 credits once against the Fix Sprint.</div></div>
-    <div class="st"><small>Days 1 to 30</small><h3>Make the first fixes</h3><p>Wrong or stale statements first, cited sources next, then the pages that get you named.</p><div class="pr">Pay when named: $0 at order. Or $2,900 upfront ($2,410 after the Audit credit).</div></div>
-    <div class="st"><small>Day 30</small><h3>Read the before and after</h3><p>We re-measure the same questions and report each of the three rates with its receipts.</p><div class="pr">Pay-when-named is charged only if a rate passes. Upfront refunds start if none do.</div></div>
-    <div class="st"><small>Days 31 to 90</small><h3>Keep the work moving</h3><p>Pages, source work and monthly reporting continue against your measured record.</p><div class="pr">$13,500 per 90 days, billed $4,500 monthly. No result is promised.</div></div>
-    </div>
-  <p class="sub">Every client gets this same Day 0 to Day 30, with receipts. <a href="https://broadcastwell.com/public-fix">Watch our own Public Fix</a>, free to read.</p>
+    <div class="st"><small>Step 1</small><h3>Start a free check</h3><p>Enter your website and what customers buy from you. Then review and edit your three questions.</p><div class="pr">Free to start.</div></div>
+    <div class="st"><small>Step 2</small><h3>Read an answer</h3><p>Open a buyer question to read the recorded answer and see its sources.</p><div class="pr">Sample: Kalvenor Systems, a fictional company.</div></div>
+    <div class="st"><small>Step 3</small><h3>Know how it was measured</h3><p>We keep the wording of the question, the engine and the date together. The method explains which answers count and how to compare readings.</p><div class="pr">The method is published.</div></div>
+    <div class="st"><small>Step 4</small><h3>Review the changes</h3><p>Each paid billing period includes one full reading on five engines. You review the proposed changes in your account.</p><div class="pr">Broadcastwell Fix, $49 a month.</div></div>
+  </div>
+  <p class="sub">One answer can name several companies. In the fictional Kalvenor Systems reading, you can follow a buyer’s question to the answer, the companies it names and the sources it cites. <a href="https://app.broadcastwell.com/sample">Open the research sample</a>.</p>
 </div></section>
 
 <section id="pricing"><div class="wrap">
-  <h2 class="big"><span>One engine free.</span>Five in the Audit.</h2>
-  <p class="sub">The free check asks Claude ten buyer questions once. The Audit measures all five engines, three runs each.</p>
+  <h2 class="big"><span>Free to start.</span>$49 a month after.</h2>
+  <p class="sub">The free check lets you choose three buyer questions. Broadcastwell Fix adds one full reading a month on all five engines.</p>
   <div class="plans">
-    <div class="plan hot"><h3>Category Audit</h3><div class="pr">$490<small> once</small></div><ul><li>150 planned answers, five engines</li><li>Findings within 48 hours</li></ul><a class="pill" href="https://broadcastwell.com/buy/audit">Start the Audit</a></div>
-    <div class="plan"><h3>Fix Sprint</h3><div class="pr">$2,900<small> 30 days</small></div><ul><li>$2,410 after the Audit credit</li><li>Pay when named, or upfront with a refund guarantee</li></ul><a class="pill" href="https://broadcastwell.com/fix-sprint">Read the scope</a></div>
-    <div class="plan"><h3>Program</h3><div class="pr">$13,500<small> per 90 days</small></div><ul><li>Billed $4,500 monthly</li><li>Arranged on a 20-minute call</li></ul><a class="pill" href="https://broadcastwell.com/pricing#monthly">See pricing</a></div>
+    <div class="plan"><h3>Free check</h3><div class="pr">Free<small> three questions</small></div><ul><li>Choose three buyer questions</li><li>Enter your website and what customers buy</li></ul><a class="pill" href="https://app.broadcastwell.com/start">Start a free check</a></div>
+    <div class="plan hot"><h3>Broadcastwell Fix</h3><div class="pr">$49<small> a month</small></div><ul><li>One full reading a month, five engines</li><li>Billed monthly</li><li>Review proposed changes in your account</li></ul><a class="pill" href="https://broadcastwell.com/pricing">See the plan details</a></div>
+    <div class="plan"><h3>Discuss a project</h3><div class="pr" style="font-size:40px;padding:8px 0">Talk to us</div><ul><li>Pricing and availability are on the pricing page</li><li>Or contact the team directly</li></ul><a class="pill" href="https://broadcastwell.com/contact">Talk to us</a></div>
   </div>
 </div></section>
 
 <section id="research"><div class="wrap">
-  <h2 class="big"><span>Published in the open.</span>Research with DOIs.</h2>
+  <h2 class="big"><span>Published in the open.</span>Research you can inspect.</h2>
   <div class="stories">
-    <div class="sto"><div class="n">286</div><small>The Absence Index, release 2026-09</small><p>Vendor category records across 14 categories and 2,095 valid answers. Published 23 Sep 2026.</p><cite>DOI 10.5281/zenodo.22907695</cite></div>
-    <div class="sto"><div class="n">61</div><small>The 2026 State of GEO, Volume I</small><p>B2B categories, with 860 answers scored. Published 24 Jul 2026.</p><cite>DOI 10.5281/zenodo.21537014</cite></div>
-    <div class="sto"><div class="n">4</div><small>The Absence Ladder</small><p>Absent, named, recommended and cited, recorded separately. Published 25 Jul 2026.</p><cite>DOI 10.5281/zenodo.21586091</cite></div>
+    <div class="sto"><div class="n">1</div><small>Study 1 · 26 September 2026</small><p><b style="font-weight:400">The Shortlist Gap.</b> Which vendors appeared in the answers and how the shortlist changed with the question.</p><cite>CC BY 4.0 · DOI 10.5281/zenodo.22982426</cite></div>
+    <div class="sto"><div class="n">2</div><small>Study 2 · 26 September 2026</small><p><b style="font-weight:400">What AI search visibility costs in 2026.</b> Published seller prices, their sources and the scope behind each offer.</p><cite>CC BY 4.0 · with its dataset</cite></div>
+    <div class="sto"><div class="n">3</div><small>Study 3 · 26 September 2026</small><p><b style="font-weight:400">Run-to-run noise.</b> What changed when the same question was asked again on the same engine.</p><cite>CC BY 4.0 · with its dataset</cite></div>
   </div>
+  <p class="sub">Source Maps, September 2026: the 20 pages cited most in each category, across 14 categories. <a href="https://broadcastwell.com/insights">Browse the guides and studies</a>.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2 class="big"><span>Before you buy.</span>Questions, answered.</h2>
+  <h2 class="big"><span>Before you start.</span>Questions about the check and the plan.</h2>
   <div class="faq">
-    <details><summary>What does the $490 Category Audit include?</summary><p>One category, ten buyer questions, five engines and three runs each. You get who is named instead, the cited sources, a crawler access check, three prioritized fixes, a receipts file, a CMO summary and a finance memo.</p></details>
-    <details><summary>What is the Fix Sprint?</summary><p>A 30-day, $2,900 program. At day 30 we repeat the same questions. If none of the three measured rates improves under the published rules, the upfront Sprint is refunded.</p></details>
-    <details><summary>Is there a money back guarantee?</summary><p>A standalone Category Audit is refundable in full within 30 days of delivery. The first month of the program is refundable before month two is invoiced. <a href="https://broadcastwell.com/terms" style="text-decoration:underline">Read the full terms.</a></p></details>
+    <details><summary>Where do we start?</summary><p>Enter your website and what customers buy from you. Then review and edit your three questions.</p></details>
+    <details><summary>What can we see in the sample?</summary><p>The sample follows a fictional company called Kalvenor Systems. Open a buyer question to read the recorded answer and see its sources.</p></details>
+    <details><summary>What does Broadcastwell Fix include?</summary><p>Broadcastwell Fix is $49 a month, billed monthly. Each paid billing period includes one full reading on ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode.</p></details>
+    <details><summary>When is the next reading?</summary><p>Your reading follows your billing date. <a href="https://broadcastwell.com/pricing" style="text-decoration:underline">See the plan details.</a></p></details>
   </div>
 </div></section>
 
 <section class="end" id="end"><div class="wrap">
-  <h2 class="two">See if<br><span>AI names you.</span></h2>
-  <p>150 answers with receipts. One time price, no annual contract.</p>
-  <a class="pill alt" href="https://broadcastwell.com/buy/audit"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 11h14M12 5l6 6-6 6"/></svg></span>Start with the $490 Category Audit</a>
+  <h2 class="two">Choose three<br><span>buyer questions.</span></h2>
+  <p>Choose three questions about your business for free, or explore a fictional sample reading.</p>
+  <a class="pill alt" href="https://app.broadcastwell.com/start"><span class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 11h14M12 5l6 6-6 6"/></svg></span>Start a free check</a>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Broadcastwell LLC · When you broadcast, broadcast well.</span><span>517 E Kirkwood Ave, Bloomington, IN 47408 · hello@broadcastwell.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Broadcastwell LLC · When you broadcast, broadcast well.</span><span>517 E Kirkwood Ave, Bloomington, IN 47408 · <a href="tel:+18123457272">(812) 345 7272</a> · <a href="mailto:hello@broadcastwell.com">hello@broadcastwell.com</a></span></div></footer>
 <script>
 (function(){
   var b=document.getElementById('burger'),m=document.getElementById('menu');
@@ -371,7 +370,7 @@ var rail=$('#rail'),cards=[].slice.call(rail.children),cnt=$('#cnt'),pb=$('#pb')
 function idx(){var c=rail.scrollLeft+rail.clientWidth/2,b=0,d=1e9;cards.forEach(function(x,i){var k=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(k<d){d=k;b=i}});return b}
 function go(i){i=Math.max(0,Math.min(cards.length-1,i));var c=cards[i];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}
 var raf=0;function frame(){raf=0;var cx=rail.scrollLeft+rail.clientWidth/2,b=idx(),mx=rail.scrollWidth-rail.clientWidth;
- if(!rm)cards.forEach(function(c){var d=(c.offsetLeft+c.offsetWidth/2-cx)/c.offsetWidth,a=Math.min(Math.abs(d),1);c.style.transform='perspective(1000px) rotateY('+(-d*10)+'deg) scale('+(1-.07*a)+')';c.style.opacity=1-.45*a;c.querySelector('.shot').style.transform='translateX('+(d*-26)+'px) scale(1.12)'});
+ if(!rm)cards.forEach(function(c){var d=(c.offsetLeft+c.offsetWidth/2-cx)/c.offsetWidth,a=Math.min(Math.abs(d),1);c.style.transform='perspective(1000px) rotateY('+(-d*10)+'deg) scale('+(1-.07*a)+')';c.style.opacity=1-.45*a;c.querySelector('.shot').style.transform='translateX('+(d*-12)+'px) scale(1.05)'});
  cnt.textContent='0'+(b+1)+' / 0'+cards.length;pb.style.transform='scaleX('+Math.max(.08,mx?rail.scrollLeft/mx:0)+')'}
 rail.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(frame)},{passive:true});frame();addEventListener('resize',frame);
 function resume(){clearTimeout(rt);rt=setTimeout(function(){paused=false},7000)}
@@ -399,21 +398,37 @@ els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(func
 var once=function(list,fn,th){var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){fn(x.target);o.unobserve(x.target)}})},{threshold:th||.3});[].forEach.call(list,function(e){o.observe(e)})};
 [].forEach.call(document.querySelectorAll('.bars,.ui.mini'),function(b){[].forEach.call(b.querySelectorAll('.br'),function(r,i){r.style.setProperty('--bd',(i*.1)+'s')})});
 once(document.querySelectorAll('.sto .n'),function(e){if(/^\d+$/.test(e.textContent.trim()))count(e,+e.textContent)},.6);
-/* Reveal the chat once; reserve every bubble's final space throughout. */
-var T=['t1','t2','t3'].map(function(i){return document.getElementById(i)}),tp=$('#tp');
-T.forEach(function(e){e.classList.add('pending')});
-function run(){
- T[0].classList.remove('pending');
- setTimeout(function(){tp.classList.remove('hid')},300);
- setTimeout(function(){tp.classList.add('hid');T[1].classList.remove('pending')},1300);
- setTimeout(function(){T[2].classList.remove('pending')},1900);
-}
+/* chat typing */
+var T=['t1','t2','t3'].map(function(i){return document.getElementById(i)}),tp=$('#tp'),full=T.map(function(e){return e.textContent});
+function typeIn(el,txt,cb){el.classList.remove('hid');el.textContent='';el.classList.add('caret');var i=0;(function k(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(k,24);else{el.classList.remove('caret');setTimeout(cb,500)}})()}
+function run(){T.forEach(function(e){e.classList.add('hid');e.textContent=''});tp.classList.add('hid');typeIn(T[0],full[0],function(){tp.classList.remove('hid');setTimeout(function(){tp.classList.add('hid');typeIn(T[1],full[1],function(){typeIn(T[2],full[2],function(){setTimeout(run,4500)})})},1000)})}
+T.forEach(function(e){e.classList.add('hid')});
 once([$('.mock')],function(m){m.classList.add('in');[].forEach.call(m.querySelectorAll('.br span'),function(e){if(!e.closest('.z'))count(e,+e.textContent)});run()},.3);
 once(cards,function(c){c.classList.add('in')},.4);
 /* carousel autoplay after first view */
 new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!rail.dataset.n){rail.dataset.n=1;resume()}},{threshold:.5}).observe(rail);
 setInterval(function(){if(paused||!vis||document.hidden)return;go((idx()+1)%cards.length)},4200);
 addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.card,.plan,.st,.sto');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
+</script>
+<script>
+/* swipe-to-start: drag the knob across; tap/Enter still follows the link */
+(function(){
+var a=document.querySelector('.end .pill.alt');if(!a)return;
+var ic=a.querySelector('.ic'),txt=[].filter.call(a.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];
+if(!ic||!txt||!window.PointerEvent)return;
+var lbl=document.createElement('span');lbl.className='lbl';lbl.textContent=txt.textContent.trim();a.replaceChild(lbl,txt);
+var fill=document.createElement('span');fill.className='fill';a.insertBefore(fill,ic);
+a.classList.add('swipe');a.draggable=false;a.addEventListener('dragstart',function(e){e.preventDefault()});a.setAttribute('aria-label',lbl.textContent+' (swipe right or tap)');
+var sx=0,x=0,max=0,drag=false,moved=false,done=false;
+function set(v){x=Math.max(0,Math.min(max,v));a.style.setProperty('--x',x+'px');a.style.setProperty('--p',max?x/max:0)}
+a.addEventListener('pointerdown',function(e){if(done)return;max=a.clientWidth-52-16;sx=e.clientX-x;drag=true;moved=false;a.classList.add('dragging');try{a.setPointerCapture(e.pointerId)}catch(_){}});
+a.addEventListener('pointermove',function(e){if(!drag)return;var v=e.clientX-sx;if(Math.abs(v-x)>2||v>6)moved=moved||v>6;set(v)});
+function end(){if(!drag)return;drag=false;a.classList.remove('dragging');
+  if(moved&&x>=max*.85){done=true;set(max);a.classList.add('done');lbl.textContent='Opening the Audit…';if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}setTimeout(function(){location.href=a.href},450)}
+  else set(0)}
+a.addEventListener('pointerup',end);a.addEventListener('pointercancel',function(){drag=false;a.classList.remove('dragging');if(!done)set(0)});
+a.addEventListener('click',function(e){if(moved||done){e.preventDefault();moved=false}});
 })();
 </script>
 <script id="hero-swipe-script">(function(){var a=document.querySelector('.hero .pills a.pill.alt');if(!a||!window.PointerEvent)return;var icon=a.querySelector('.ic');var label=document.createElement('span');label.className='swipe-label';Array.from(a.childNodes).filter(function(n){return n.nodeType===3&&n.textContent.trim()}).forEach(function(n){label.appendChild(n)});a.appendChild(label);a.classList.add('hero-swipe');a.setAttribute('aria-label',label.textContent.trim()+' — swipe right or tap');var active=false,start=0,x=0,moved=false,suppress=false;function max(){return Math.max(1,a.clientWidth-icon.offsetWidth-16)}function reset(){active=false;a.classList.remove('dragging');a.style.setProperty('--swipe-x','0px');x=0}a.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;active=true;moved=false;start=e.clientX;a.classList.add('dragging');a.setPointerCapture(e.pointerId)});a.addEventListener('pointermove',function(e){if(!active)return;var d=e.clientX-start;if(Math.abs(d)>8)moved=true;x=Math.max(0,Math.min(max(),d));a.style.setProperty('--swipe-x',x+'px')});a.addEventListener('pointerup',function(){if(!active)return;var go=moved&&x>max()*.72;reset();if(go){suppress=true;window.location.assign(a.href)}else if(moved)suppress=true});a.addEventListener('pointercancel',function(){reset();suppress=true});a.addEventListener('click',function(e){if(suppress){e.preventDefault();suppress=false}})})();</script></body>

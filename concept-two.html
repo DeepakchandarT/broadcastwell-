@@ -292,7 +292,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--accent)}
   </div>
   <div class="ctl"><button class="ar" id="prev" aria-label="Previous card">←</button><div class="prog"><i id="pb"></i></div><span id="cnt">01 / 04</span><button class="ar" id="next" aria-label="Next card">→</button></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
-  <div class="engine-strip" aria-label="Measured across ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode"><div class="engine-strip__label">FIVE AI ENGINES</div><div class="engine-strip__window"><div class="engine-strip__track" aria-hidden="true"><div class="engine-strip__set"><span class="engine"><i aria-hidden="true">01</i>ChatGPT</span><span class="engine"><i aria-hidden="true">02</i>Claude</span><span class="engine"><i aria-hidden="true">03</i>Perplexity</span><span class="engine"><i aria-hidden="true">04</i>Google AI Overviews</span><span class="engine"><i aria-hidden="true">05</i>Google AI Mode</span></div><div class="engine-strip__set"><span class="engine"><i aria-hidden="true">01</i>ChatGPT</span><span class="engine"><i aria-hidden="true">02</i>Claude</span><span class="engine"><i aria-hidden="true">03</i>Perplexity</span><span class="engine"><i aria-hidden="true">04</i>Google AI Overviews</span><span class="engine"><i aria-hidden="true">05</i>Google AI Mode</span></div></div></div></div>
+  <div class="mq" aria-label="Engines measured: ChatGPT, Claude, Perplexity, Google AI Overviews, Google AI Mode"><div aria-hidden="true"><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Google AI Overviews</span><span>Google AI Mode</span><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Google AI Overviews</span><span>Google AI Mode</span><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Google AI Overviews</span><span>Google AI Mode</span><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Google AI Overviews</span><span>Google AI Mode</span></div></div>
 </section>
 
 <section id="timeline"><div class="wrap">
@@ -430,7 +430,7 @@ setTimeout(function(){[].forEach.call(document.querySelectorAll('.stats b'),func
 /* headings: blur-in words */
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.2});
 [].forEach.call(document.querySelectorAll('.big,.two'),function(h){split(h,{n:0},'sw');h.classList.add('hd');io.observe(h)});
-var sel='.sub,.st,.plan,.sto,details,.engine-strip',els=[].slice.call(document.querySelectorAll(sel));
+var sel='.sub,.st,.plan,.sto,details,.mq',els=[].slice.call(document.querySelectorAll(sel));
 els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return x.matches(sel)});e.style.setProperty('--rd',(sib.indexOf(e)*.09)+'s');e.classList.add('rv');io.observe(e)});
 var once=function(list,fn,th){var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){fn(x.target);o.unobserve(x.target)}})},{threshold:th||.3});[].forEach.call(list,function(e){o.observe(e)})};
 [].forEach.call(document.querySelectorAll('.bars,.ui.mini'),function(b){[].forEach.call(b.querySelectorAll('.br'),function(r,i){r.style.setProperty('--bd',(i*.1)+'s')})});

@@ -287,6 +287,8 @@ body{background:var(--bg);color:var(--ink)}
 .swipe .lbl{background:linear-gradient(100deg,#050505 40%,var(--accent) 50%,#050505 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text}
 .swipe.done .lbl{background:none;color:#050505}
 footer{border-color:var(--line);color:var(--mute)}footer a:hover{color:var(--accent)}
+/* Card previews: staggered content reveal on every slide, including revisits. */
+@media(prefers-reduced-motion:no-preference){.card .ui>*{opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease}.card.in .ui>*{opacity:1;transform:none;filter:none}.card.in .ui>*:nth-child(2){transition-delay:.12s}.card.in .ui>*:nth-child(3){transition-delay:.24s}.card.in .ui>*:nth-child(4){transition-delay:.36s}.card .cap{opacity:.65;transition:opacity .5s}.card.in .cap{opacity:1}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>.js .hero>h1{visibility:hidden}.js .hero>h1.ready{visibility:visible}</style>
@@ -493,7 +495,7 @@ T.forEach(function(e){e.classList.add('hid')});
 once([$('.mock')],function(m){m.classList.add('in');[].forEach.call(m.querySelectorAll('.br span'),function(e){if(!e.closest('.z'))count(e,+e.textContent)});run()},.3);
 once(cards,function(c){c.classList.add('in')},.4);
 /* carousel autoplay after first view */
-new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!rail.dataset.n){rail.dataset.n=1;setTimeout(function(){rail.scrollBy({left:80,behavior:'smooth'});setTimeout(function(){go(0)},700)},600);resume()}},{threshold:.5}).observe(rail);
+new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!rail.dataset.n){rail.dataset.n=1;resume()}},{threshold:.5}).observe(rail);
 setInterval(function(){if(paused||!vis||document.hidden)return;go((idx()+1)%cards.length)},4200);
 addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.card,.plan,.st,.sto');if(!t)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 })();
